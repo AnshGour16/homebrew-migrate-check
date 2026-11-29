@@ -35,4 +35,4 @@ jobs:
       - name: Smoke test the binary
         run: |
           migrate-check version
-          migrate-check check --help >/dev/null
+          migrate-check rules >/dev/null

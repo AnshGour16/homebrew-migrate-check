@@ -1,0 +1,31 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: install (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install from the formula
+        run: brew install --formula ./Formula/migrate-check.rb
+
+      - name: Run the formula test
+        run: brew test migrate-check
+
+      - name: Smoke test the binary
+        run: |
+          migrate-check version
+          migrate-check check --help >/dev/null

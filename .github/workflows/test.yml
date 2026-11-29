@@ -19,11 +19,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set up a local tap
+        run: |
+          brew tap-new mc-test/migrate-check --no-git
+          tap="$(brew --repository mc-test/migrate-check)"
+          mkdir -p "$tap/Formula"
+          cp Formula/migrate-check.rb "$tap/Formula/migrate-check.rb"
+
       - name: Install from the formula
-        run: brew install --formula ./Formula/migrate-check.rb
+        run: brew install mc-test/migrate-check/migrate-check
 
       - name: Run the formula test
-        run: brew test migrate-check
+        run: brew test mc-test/migrate-check/migrate-check
 
       - name: Smoke test the binary
         run: |
